@@ -70,7 +70,7 @@ delete p;
 Counter* p = new StepCounter(10);
 delete p;
 ```
-`Counter` のデストラクタが `virtual` でないと、`Counter*` を通した `delete` では `StepCounter` のデストラクタが呼ばれない。結果は定まらず、実行時に深刻な問題が起こりうる。
+この例の `Counter` のデストラクタから `virtual` を外すと、`Counter*` を通して `StepCounter` のオブジェクトを `delete` する操作は未定義動作になる。
 :::
 
 仮想関数を持つ基底クラスのデストラクタを `virtual` にするのは、この破棄を正しく行うためである。
