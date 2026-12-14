@@ -3,7 +3,7 @@ title: "空でないことを保証したいだけだったのに"
 emoji: "🔒"
 type: "tech"
 topics: ["cpp"]
-published: false
+published: true
 ---
 
 # はじめに
