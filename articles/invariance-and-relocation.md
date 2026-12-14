@@ -224,7 +224,7 @@ void relocate(T* src, T* dst)
 
 また、型によっては、オブジェクトの表現をそのまま別の領域にコピーし、移動元の生存期間を終了させるだけでリロケーションを実現できるかもしれません。
 
-2018 年に提出された [P1144R0 — Object relocation in terms of move plus destroy](https://wg21.link/p1144r0) は、リロケーションをムーブ構築と破棄の組み合わせとして定義し、この一連の操作を `memcpy` 相当の操作によって置き換えられるような型を扱うための機構を提案しています。P1144 では、このように実現できるリロケーションを trivial relocation と呼んでいます。
+2018 年に提出された [P1144R0 Object relocation in terms of move plus destroy](https://wg21.link/p1144r0) は、リロケーションをムーブ構築と破棄の組み合わせとして定義し、この一連の操作を `memcpy` 相当の操作によって置き換えられるような型を扱うための機構を提案しています。P1144 では、このように実現できるリロケーションを trivial relocation と呼んでいます。
 
 既存のムーブ構築と破棄をより効率的な操作に置き換えられるのであれば、それだけでも十分に嬉しいことです。しかし、我々が欲しかったものはこれだけではありません。
 
@@ -232,7 +232,7 @@ Moved-from state を作る処理を省略できることと、そもそも moved
 
 ## Never-empty types
 
-2023 年に提出された [P2785R3 — Relocating prvalues](https://wg21.link/p2785r3) では、リロケーションの導入動機の一つとして Never-empty types が挙げられています。
+2023 年に提出された [P2785R3 Relocating prvalues](https://wg21.link/p2785r3) では、リロケーションの導入動機の一つとして Never-empty types が挙げられています。
 
 まさに、今回我々が実装しようとしていたような型です。
 
@@ -252,7 +252,7 @@ auto bar = reloc foo;
 
 ## 一度は C++26 に採択された Trivial Relocation
 
-リロケーションに関する提案のうち、 [P2786R13 — Trivial Relocatability For C++26](https://wg21.link/p2786r13) は、2025 年 2 月の Hagenberg 会議において C++26 の作業草案に採択されました。
+リロケーションに関する提案のうち、 [P2786R13 Trivial Relocatability For C++26](https://wg21.link/p2786r13) は、2025 年 2 月の Hagenberg 会議において C++26 の作業草案に採択されました。
 
 P1144 とは異なり、P2786 では trivial relocation を独立したオブジェクト操作として扱う設計が採用されています。
 
@@ -260,7 +260,7 @@ P1144 とは異なり、P2786 では trivial relocation を独立したオブジ
 
 ## リロケーション可能性とムーブ可能性の独立性
 
-2026 年 4 月には、 [P4197R0 — Design questions for trivial relocation in C++29](https://wg21.link/p4197r0) という文書が提出されています。
+2026 年 4 月には、 [P4197R0 Design questions for trivial relocation in C++29](https://wg21.link/p4197r0) という文書が提出されています。
 
 この文書は具体的な機能の仕様を提案するものではなく、今後リロケーションを標準化するにあたって合意すべき設計上の論点を整理したものです。
 
